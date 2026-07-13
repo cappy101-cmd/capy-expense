@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart';
 
+import '../core/constants/app_constants.dart';
+import '../core/router/app_router.dart';
 import 'theme.dart';
 
 /// Root widget for the Capy Expense application.
@@ -8,35 +12,22 @@ class CapyExpenseApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Capy Expense',
+    Intl.defaultLocale = 'en_IN';
+
+    return MaterialApp.router(
+      title: AppConstants.appTitle,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const HomeScreen(),
-    );
-  }
-}
-
-/// Initial screen shown while the application features are being built.
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Capy Expense'),
-        centerTitle: true,
-      ),
-      body: const Center(
-        child: Text(
-          'Welcome to Capy Expense \u{00F0}\u{0178}\u{0161}\u{20AC}',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      locale: const Locale('en', 'IN'),
+      supportedLocales: const <Locale>[
+        Locale('en', 'IN'),
+      ],
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      routerConfig: AppRouter.router,
     );
   }
 }
