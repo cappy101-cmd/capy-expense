@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../core/constants/app_constants.dart';
@@ -14,20 +15,22 @@ class CapyExpenseApp extends StatelessWidget {
   Widget build(BuildContext context) {
     Intl.defaultLocale = 'en_IN';
 
-    return MaterialApp.router(
-      title: AppConstants.appTitle,
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      locale: const Locale('en', 'IN'),
-      supportedLocales: const <Locale>[
-        Locale('en', 'IN'),
-      ],
-      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      routerConfig: AppRouter.router,
+    return ProviderScope(
+      child: MaterialApp.router(
+        title: AppConstants.appTitle,
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        locale: const Locale('en', 'IN'),
+        supportedLocales: const <Locale>[
+          Locale('en', 'IN'),
+        ],
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        routerConfig: AppRouter.router,
+      ),
     );
   }
 }

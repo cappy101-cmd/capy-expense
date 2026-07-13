@@ -10,11 +10,13 @@ class AppScaffold extends StatelessWidget {
     required this.body,
     this.title = 'Capy Expense',
     this.selectedIndex = 0,
+    this.floatingActionButton,
   });
 
   final Widget body;
   final String title;
   final int selectedIndex;
+  final Widget? floatingActionButton;
 
   static const List<String> _menuItems = <String>[
     'Dashboard',
@@ -32,6 +34,7 @@ class AppScaffold extends StatelessWidget {
     if (isDesktop) {
       return Scaffold(
         backgroundColor: const Color(0xFFF8FAFC),
+        floatingActionButton: floatingActionButton,
         body: Row(
           children: [
             Sidebar(
@@ -55,6 +58,7 @@ class AppScaffold extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: TopBar(title: title),
+      floatingActionButton: floatingActionButton,
       drawer: Drawer(
         child: SafeArea(
           child: Sidebar(

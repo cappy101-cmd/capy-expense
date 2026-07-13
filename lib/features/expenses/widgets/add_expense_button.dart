@@ -1,18 +1,21 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
-import '../../../shared/widgets/primary_button.dart';
-
 class AddExpenseButton extends StatelessWidget {
-  const AddExpenseButton({super.key});
+  const AddExpenseButton({
+    super.key,
+    required this.onPressed,
+  });
+
+  final Future<void> Function() onPressed;
 
   @override
   Widget build(BuildContext context) {
-    return const PrimaryButton(
-      label: 'Add Expense',
-      onPressed: _noop,
-      icon: Icons.add_rounded,
+    return FloatingActionButton.extended(
+      heroTag: null,
+      onPressed: () => unawaited(onPressed()),
+      icon: const Icon(Icons.add_rounded),
+      label: const Text('Add Expense'),
     );
   }
 }
-
-void _noop() {}
